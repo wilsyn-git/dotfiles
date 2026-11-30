@@ -51,9 +51,10 @@ alias gd='cd "$HOME/Google Drive/My Drive"'
 # Kept out of version control — see ~/.zshrc.local (not committed to this repo).
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
 
-# eza only when output goes to a terminal. Agent shells (Claude Code) run `ls` with no
-# terminal, and eza hung there for over an hour; they get plain ls instead.
-if [[ -t 1 ]]; then
+# eza only in shells with a controlling terminal. Agent shells (Claude Code) run `ls` with no
+# terminal, and eza hung there for over an hour; they get plain ls instead. Test $TTY, not
+# `-t 1`: Powerlevel10k instant prompt redirects stdout while .zshrc loads, so `-t 1` is false.
+if [[ -n $TTY ]]; then
   alias ls='eza --group-directories-first'
   alias ll='eza -lha --git'
   alias la='eza -lha --git'
