@@ -24,6 +24,14 @@ brew "neovim"        # editor; 0.11+ required (treesitter uses `main`-branch API
 brew "fd"            # fast file finder, used by Telescope
 brew "ripgrep"       # fast grep, used by Telescope live_grep
 
+# --- Helix (helix/) ---
+brew "helix"            # editor; the language servers below give it live errors
+brew "node"             # runs the npm-installed servers (see install.sh)
+brew "ruff"             # Python linting and formatting
+brew "ty"               # Python type checking
+brew "markdown-oxide"   # Markdown links and completion
+brew "shellcheck"       # shell script warnings, used by bash-language-server
+
 # --- R (nvim/lua/plugins/r.lua, lsp.lua, treesitter.lua) ---
 brew "r"             # R itself; R.nvim runs the console and nvim-lspconfig launches
                       # `R -e languageserver::run()` straight off $PATH
