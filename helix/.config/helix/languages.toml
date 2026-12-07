@@ -1,0 +1,4 @@
+# markdown-oxide indexes every Markdown file under its root folder. Start it only
+# in a git repo or Obsidian vault, so opening a loose note never crawls all of ~.
+[language-server.markdown-oxide]
+required-root-patterns = [".git", ".obsidian", ".moxide.toml"]

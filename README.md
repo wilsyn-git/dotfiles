@@ -12,6 +12,7 @@ The repo is laid out as [GNU Stow](https://www.gnu.org/software/stow/) packages:
 | `btop/` | `~/.config/btop/` | [btop](https://github.com/aristocratos/btop) resource monitor |
 | `ghostty/` | `~/.config/ghostty/` | [Ghostty](https://ghostty.org/) terminal emulator |
 | `git/` | `~/.gitconfig`, `~/.config/git/ignore` | Git config + global ignore |
+| `helix/` | `~/.config/helix/languages.toml` | [Helix](https://helix-editor.com/) editor language server settings |
 | `nvim/` | `~/.config/nvim/` | Neovim (Lua, [lazy.nvim](https://github.com/folke/lazy.nvim)) |
 | `p10k/` | `~/.p10k.zsh` | [Powerlevel10k](https://github.com/romkatv/powerlevel10k) prompt (generated config) |
 | `tmux/` | `~/.config/tmux/tmux.conf` | tmux terminal multiplexer |
@@ -28,7 +29,7 @@ cd ~/dotfiles
 ./install.sh
 ```
 
-`install.sh` runs `brew bundle --file=Brewfile` to install every tool these configs expect, then stows all eight packages. Restart your shell afterward (`exec zsh`).
+`install.sh` runs `brew bundle --file=Brewfile` to install every tool these configs expect, installs the Helix language servers that come from npm and rustup, then stows all nine macOS packages (`bash/` is for the servers). Restart your shell afterward (`exec zsh`).
 
 ### Manual install
 
@@ -43,7 +44,7 @@ git clone https://github.com/wilsyn-git/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 
 # 3. Symlink the packages you want
-stow btop ghostty git nvim p10k tmux yazi zsh
+stow btop ghostty git helix nvim p10k tmux yazi zsh
 
 # ...or just one
 stow nvim
@@ -77,6 +78,7 @@ Anything private or machine-specific (SSH aliases, API keys, per-machine `PATH` 
 - [`fzf`](https://github.com/junegunn/fzf) — Ctrl-R/Ctrl-T/Alt-C keybindings and fzf-tab's fuzzy completion menu
 - [`fd`](https://github.com/sharkdp/fd) and [`ripgrep`](https://github.com/BurntSushi/ripgrep) — used by Telescope in Neovim
 - [`neovim`](https://neovim.io/) 0.11+ — the treesitter setup uses the `main` branch API
+- [`helix`](https://helix-editor.com/) — editor, plus language servers for Python, Markdown and shell; `install.sh` adds the npm and Rust ones
 - [`yazi`](https://github.com/sxyazi/yazi) — file manager
 - [`tmux`](https://github.com/tmux/tmux)
 - [`btop`](https://github.com/aristocratos/btop) / [`htop`](https://htop.dev/) — resource monitors
